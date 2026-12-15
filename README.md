@@ -5,6 +5,22 @@ A small static website for the azeo APC Suite: plain HTML, one stylesheet (`asse
 uses the system font stack (Segoe UI on Windows, the system font elsewhere) and follows the visitor's light or dark
 setting.
 
+## Colour and motion
+
+- **Hero bands:** a gradient of brand blue `#0F6CBD`, navy `#1B2F6B` and a deep teal moves once as the page loads, under
+  a faint still grid. It is a transformed layer behind the content, so it costs little and never moves the text.
+- **The azeo response curve** is drawn in once in the hero (wide screens only, `aria-hidden`), with a decorative trend
+  that slides in under it and stops. It is not data and carries no numbers.
+- **Nothing loops:** every decorative motion ends within 5 seconds of the page loading.
+- **Accents:** the workflow steps use the Builder's phase colours (data green, models indigo, controller blue, deploy
+  orange, operate teal) with a line that fills as the page scrolls; cards and the suite's components carry a coloured
+  top stripe and an icon chip (inline SVG drawn for this site).
+- **Scroll reveal and counters:** parts below the fold fade in; the numbers under the home page's hero count up to the
+  values the page states (6 steps, 4 methods, 1 engine, 4 roles). No number is added that the page does not back.
+- **Rules:** text contrast at least 4.5:1 in light and dark; under `prefers-reduced-motion` nothing moves and
+  everything shows at once; without the script every part shows, the workflow line is full and the counters show
+  their values.
+
 It is made for GitHub Pages as a project site at `https://prime052i.github.io/azeo-website/`. Every link is relative, so
 it works from any address, and from the files on disk.
 
@@ -14,12 +30,12 @@ it works from any address, and from the files on disk.
 | --- | --- |
 | `index.html` | Home: what azeo is, the azeo Builder video, what it gives you, the workflow |
 | `suite.html` | One section per component, and security |
-| `demo.html` | The azeo Builder and Operator app videos, and the interactive tuning page |
-| `contact.html` | "Talk to us". **No contact details yet:** add approved ones at the `TODO (owner)` comment |
+| `operator.html` | The operator HMI: a video tour and the tab-by-tab gallery (from `assets/hmi/tour.json`) |
+| `demo.html` | The azeo Builder video and the interactive tuning page, with a link to the operator HMI page |
+| `contact.html` | "Talk to us" |
 | `404.html` | Shown by GitHub Pages for an address that does not exist |
 | `assets/tuning-demo.html` | The interactive tuning page (one self-contained file), embedded in `demo.html` |
 | `robots.txt`, `sitemap.xml`, `.nojekyll` | For search engines; `.nojekyll` makes GitHub Pages serve the files as they are |
-| `check-site.cjs` | The site check (below) |
 
 ## File sizes
 
@@ -31,13 +47,43 @@ it works from any address, and from the files on disk.
 | `assets/video/builder-poster.jpg`, `builder-captions.vtt` | 197 KiB, 2 KiB |
 | `assets/tuning-demo.html` | 563 KiB (about 76 KiB with gzip, which GitHub Pages applies) |
 | `assets/og-card.png` (the picture for shared links, 1200 x 630) | 185 KiB |
+| `assets/og-hmi.png` (the operator HMI page's picture for shared links, 1200 x 630) | 164 KiB |
 | The HTML pages, CSS, script and icons | about 50 KiB together |
-| Whole site without the Operator video | about 11 MiB |
+| Whole site without the operator HMI's video and pictures | about 11 MiB |
 
-The Operator video files (`assets/video/operator-demo.mp4`, `operator-demo.webm`, `operator-poster.jpg`,
-`operator-captions.vtt`) are referenced by `demo.html`. Until they are added, the page shows "This video is being
-prepared" in their place instead of an empty player. GitHub Pages allows files up to 100 MiB and a site up to 1 GB, so
-keep each video well under that.
+GitHub Pages allows files up to 100 MiB and a site up to 1 GB, so keep each video well under that.
+
+## The operator HMI page
+
+`operator.html` expects these files, and shows a "being prepared" note in place of each part until they exist:
+
+- the video: `assets/video/hmi-tour.mp4` and `hmi-tour.webm`, the poster `assets/video/hmi-poster.jpg` and the captions
+  `assets/video/hmi-captions.vtt` (the captions are burned in, so the track is not on by default);
+- the tour: `assets/hmi/tour.json` and its pictures in `assets/hmi/`. `site.js` renders one card per tab; a picture opens
+  larger in a `<dialog>`. Without JavaScript a note points to the video.
+
+```json
+{
+  "format": "azeo.site.hmi-tour",
+  "version": 1,
+  "tabs": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "image": "assets/hmi/overview.png",
+      "width": 1920,
+      "height": 1080,
+      "alt": "What the picture shows, in a sentence",
+      "description": "What the tab is for, in plain words",
+      "roles": ["viewer", "operator", "engineer", "administrator"]
+    }
+  ]
+}
+```
+
+Every member except `id` is required; `width` and `height` are the picture's pixels (they reserve its space, so the
+page does not move as it loads); `roles` are those of the four that see the tab. A tab with a missing or unknown member
+is left out, and the site check fails on it.
 
 ## Preview locally
 
@@ -76,29 +122,6 @@ The 404 page uses relative links, so it is styled correctly for a missing page a
    domain for your GitHub Pages site").
 4. When the certificate is ready, tick **Enforce HTTPS**.
 5. Replace `https://prime052i.github.io/azeo-website/` in the pages, `robots.txt` and `sitemap.xml` with the new address.
-
-## The site check
-
-`check-site.cjs` uses Playwright with Microsoft Edge. It serves the folder on a local port of its own, opens every page
-at 360, 768 and 1440 px wide in light and dark, and fails on:
-
-- console errors, script errors, failed requests and any request that leaves the site;
-- horizontal overflow, the embedded tuning page not fitting its frame exactly;
-- broken internal links or anchors, images without `alt`, missing landmarks, the wrong active menu item, a video
-  without a description or captions track, a captions track on by default (the captions are in the picture), body text
-  below 4.5:1 contrast, the first Tab stop not being "Skip to content", a missing description or Open Graph tags;
-- any server, domain, account or example name, address, port, path, email, internal number, vendor or vendor product
-  name, or hype word in any text file of the site. The names are kept in the script as salted hashes, so the script
-  does not publish them; `node check-site.cjs --hash <word>` gives the hash of a new word to add (lower-case for the
-  `LOWER` list).
-
-```shell
-npm install playwright          # once, anywhere; or point PLAYWRIGHT at an existing copy of the package
-node check-site.cjs             # fails while the Operator video files are missing
-node check-site.cjs --allow-pending-operator
-```
-
-Screenshots go to `../azeo-website-shots`, outside the site, so they are never published (`SHOTS` changes the folder).
 
 ## Where the content comes from
 

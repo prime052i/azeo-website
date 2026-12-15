@@ -1,0 +1,266 @@
+{
+  "format": "azeo.site.hmi-tour",
+  "version": 1,
+  "tabs": [
+    {
+      "id": "site-overview",
+      "title": "Site overview",
+      "image": "assets/hmi/site-overview.png",
+      "width": 1920,
+      "height": 290,
+      "alt": "Site overview of the operator HMI: one card for the simulated distillation column, ON and live, with 3 of 3 MVs and 4 of 4 CVs good and the time of its last cycle.",
+      "description": "The first page after sign-in lists every controller on the runtime, worst first: shed, then on, then off. Each card says whether the controller is on, how many MVs and CVs are good and when it last ran, and one click opens it. Cards or a list, as the user prefers.",
+      "roles": [
+        "viewer",
+        "operator",
+        "engineer",
+        "administrator"
+      ]
+    },
+    {
+      "id": "overview",
+      "title": "Overview",
+      "image": "assets/hmi/overview.png",
+      "width": 1920,
+      "height": 1080,
+      "alt": "Overview tab of the demo column with the controller ON: the MV table (reflux, steam, pressure) beside the CV table (two impurities, a tray temperature, a pressure drop), the constraint map and the objective and effort trends.",
+      "description": "The home page of a controller. The bar at the top always shows whether the controller is on, when it last ran and the counts that need attention: MVs on control, variables at a limit, give-ups and bad values. Below it, MVs and CVs sit side by side with their limits, values, range bars and steady-state targets, with a constraint map and the objective and effort since the page opened. Operators and above change limits and turn the controller on or off.",
+      "roles": [
+        "viewer",
+        "operator",
+        "engineer",
+        "administrator"
+      ]
+    },
+    {
+      "id": "mvs",
+      "title": "MVs",
+      "image": "assets/hmi/mvs.png",
+      "width": 1920,
+      "height": 1080,
+      "alt": "MVs sub-tab: the three manipulated variables with status, description, limits, value, unit, range bar, steady-state target and move.",
+      "description": "The full list of manipulated variables, with every column: status, limits, value, unit, range bar, steady-state target and the move of the last cycle. A filter shows only what needs the operator, or also what sits at a limit.",
+      "roles": [
+        "viewer",
+        "operator",
+        "engineer",
+        "administrator"
+      ]
+    },
+    {
+      "id": "cvs",
+      "title": "CVs",
+      "image": "assets/hmi/cvs.png",
+      "width": 1920,
+      "height": 1080,
+      "alt": "CVs sub-tab: the four controlled variables, two of them held at their high limits, with limits, values, units, range bars and steady-state targets.",
+      "description": "The full list of controlled variables. The status column says which limit each CV is held at, and a limit an operator has made tighter than the engineer's design is marked on its range bar. Clicking a limit opens the dialog that changes it. Operators and above change limits.",
+      "roles": [
+        "viewer",
+        "operator",
+        "engineer",
+        "administrator"
+      ]
+    },
+    {
+      "id": "dvs",
+      "title": "DVs",
+      "image": "assets/hmi/dvs.png",
+      "width": 1920,
+      "height": 1080,
+      "alt": "DVs sub-tab: the measured feed rate, the disturbance variable of the demo column.",
+      "description": "The disturbance variables: measured inputs the controller cannot move but takes into account before they upset the plant (feedforward), such as the feed rate here, with their value and unit.",
+      "roles": [
+        "viewer",
+        "operator",
+        "engineer",
+        "administrator"
+      ]
+    },
+    {
+      "id": "detail-panel",
+      "title": "Variable detail",
+      "image": "assets/hmi/detail-panel.png",
+      "width": 1920,
+      "height": 1080,
+      "alt": "Detail panel of the C5+ impurity: value 1.25 mol% at its high limit, the engineering range and operator limits on one scale, the constraint, rank and worth of one more unit of room, and its tuning entries.",
+      "description": "Clicking a variable opens its panel, kept across tabs: the value and target on one scale with the engineering range, the limit it holds, its rank and what one more unit of room is worth, and its recent limit changes with their reasons. It also says when an operator limit is tighter than the design. Engineers see and change the variable's tuning here. Tuning for engineers and administrators.",
+      "roles": [
+        "viewer",
+        "operator",
+        "engineer",
+        "administrator"
+      ]
+    },
+    {
+      "id": "turn-on-dialog",
+      "title": "Turn on",
+      "image": "assets/hmi/turn-on-dialog.png",
+      "width": 1920,
+      "height": 1080,
+      "alt": "Turn-on dialog for the demo column with the reason typed: start of shift, column steady, analyzers checked.",
+      "description": "Turning a controller on asks why, and the reason goes into the event log for the next shift. The controller starts moving the plant from its next cycle, within the limits on the screen. Turning off never waits: its reason is optional.",
+      "roles": [
+        "operator",
+        "engineer",
+        "administrator"
+      ]
+    },
+    {
+      "id": "limit-dialog",
+      "title": "Change limits",
+      "image": "assets/hmi/limit-dialog.png",
+      "width": 1920,
+      "height": 1080,
+      "alt": "Change limits dialog for the C5+ impurity: high limit 1.40 to 1.25 mol%, with the engine's preview of the steady-state targets before and after and a reason for the change.",
+      "description": "A click on a limit opens this dialog. Before anything is sent, Preview the effect asks the engine where the controller would settle with the new limit, worked out on the last cycle; nothing changes until the change is sent with a reason. The dialog shows the engineering range and the values the engine allows now.",
+      "roles": [
+        "operator",
+        "engineer",
+        "administrator"
+      ]
+    },
+    {
+      "id": "trends",
+      "title": "Trends",
+      "image": "assets/hmi/trends.png",
+      "width": 1920,
+      "height": 1080,
+      "alt": "Trends tab: eight trends of the demo column, history over the last hour on the left and the controller's prediction on the right, with the C5+ impurity stepping down to its new limit and the reflux rising.",
+      "description": "History and the controller's prediction for the variables in view, eight to a page, with the limits that were in force at each moment. Windows of one, four or eight hours; with a variable selected, With its pairs shows it with the variables the model pairs it with.",
+      "roles": [
+        "viewer",
+        "operator",
+        "engineer",
+        "administrator"
+      ]
+    },
+    {
+      "id": "constraints",
+      "title": "Constraints",
+      "image": "assets/hmi/constraints.png",
+      "width": 1920,
+      "height": 1080,
+      "alt": "Constraints tab: 3 of 3 MVs on control, one at a limit, two free to move, two CV limits held, no give-ups; the limits held with their worth and the MVs each one holds; what each MV pushes toward and what holds it.",
+      "description": "Answers why the controller is where it is. It counts the degrees of freedom, lists the limits that cannot be met by rank (the give-ups), the limits held with the worth of more room and the MVs each one holds, and for every MV the direction it is pushing and what stops it.",
+      "roles": [
+        "viewer",
+        "operator",
+        "engineer",
+        "administrator"
+      ]
+    },
+    {
+      "id": "gain-matrix",
+      "title": "Gain matrix",
+      "image": "assets/hmi/gain-matrix.png",
+      "width": 1920,
+      "height": 1080,
+      "alt": "Gain matrix tab: inputs as rows and CVs as columns with the sign and shade of each pair, and the step response of reflux to the C5+ impurity with gain, dead time, 63 % time and settling time.",
+      "description": "The model's relations with their live status: the sign of each pair and its strength for a typical move, with variables off control greyed and those using a degree of freedom marked. Clicking a pair shows its gain, dead time and settling time; engineers also see the step-response curve the controller uses. The step-response curve for engineers and administrators.",
+      "roles": [
+        "viewer",
+        "operator",
+        "engineer",
+        "administrator"
+      ]
+    },
+    {
+      "id": "calculations",
+      "title": "Calculations",
+      "image": "assets/hmi/calculations.png",
+      "width": 877,
+      "height": 222,
+      "alt": "Part of the Calculations tab: an output calculation, enabled, with its description and its formula, each name in the formula showing its value from the last cycle (reflux 29.4815, feed 66).",
+      "description": "The calculations that run every cycle before or after the controller: a flow of what they read and write, the list, and for the one picked its messages, its formula with the last cycle's values beside each name, and the entries it uses. Input and output processing can be switched on or off, each with a reason. Formulas and changes for engineers and administrators, where the runtime allows it.",
+      "roles": [
+        "viewer",
+        "operator",
+        "engineer",
+        "administrator"
+      ]
+    },
+    {
+      "id": "calculation-editor",
+      "title": "New calculation",
+      "image": "assets/hmi/calculation-editor.png",
+      "width": 1920,
+      "height": 1080,
+      "alt": "New calculation, formula step: a five-line output calculation in the editor, with the runtime's check passed beside it.",
+      "description": "Engineers add a calculation in four steps: what it is, its formula, review and add, then enable. The runtime checks the formula as it is typed and marks problems on their lines; the calculation is added disabled, and enabling it is a second change with its own check and reason.",
+      "roles": [
+        "engineer",
+        "administrator"
+      ]
+    },
+    {
+      "id": "simulation",
+      "title": "Simulation",
+      "image": "assets/hmi/simulation.png",
+      "width": 1920,
+      "height": 1080,
+      "alt": "Simulation tab, What-if: the C4 high limit tried at 1.30 instead of 1.20 mol%, the steady state each variable would move to, and cards with the last hour, the plan in force and the plan with the draft.",
+      "description": "What-if tries operator limits and tuning from the last cycle and shows the steady state and plan they would give, without sending anything. The answer holds for the cycle it was tried on; when a newer cycle has run, the HMI says so and offers to try again. Prediction check compares where the controller said each variable would go with where it went; it needs azeo Watch, which keeps the past cycles.",
+      "roles": [
+        "engineer",
+        "administrator"
+      ]
+    },
+    {
+      "id": "tuning",
+      "title": "Tuning",
+      "image": "assets/hmi/tuning.png",
+      "width": 1920,
+      "height": 1080,
+      "alt": "Tuning tab: move tuning, limits, steady-state tuning and economics settings of the three MVs side by side.",
+      "description": "One group of tuning settings across every MV, CV or DV, and the controller's own settings, to compare and change them side by side. A change stays a draft, marked in amber, until it is reviewed and sent; values changed online are marked against the package values.",
+      "roles": [
+        "engineer",
+        "administrator"
+      ]
+    },
+    {
+      "id": "tuning-dialog",
+      "title": "Review and send",
+      "image": "assets/hmi/tuning-dialog.png",
+      "width": 1920,
+      "height": 1080,
+      "alt": "Review dialog for one tuning change: move suppression of the reflux from 1 to 5, the package and in-force values, what the change would do on the last cycle, and the reason field.",
+      "description": "Before tuning is sent, the review lists each change with the value in force and the package value, and what the draft would do, worked out on the last cycle with nothing changed. It asks for a reason and, on a controller that is on and live, a confirmation that the values act on the plant from the next cycle. The set is applied whole or not at all.",
+      "roles": [
+        "engineer",
+        "administrator"
+      ]
+    },
+    {
+      "id": "events",
+      "title": "Events",
+      "image": "assets/hmi/events.png",
+      "width": 1920,
+      "height": 300,
+      "alt": "Events tab filtered to changes by people: the C5+ high limit lowered from 1.4 to 1.25 and the request to turn the controller on, each with its time, who made it and the reason given.",
+      "description": "Every change with what changed, who made it and why, the controller's own messages, and notes, newest first; live events join the list as they come. Filters show only the changes made by people, or only the controller's messages. A note can be added to any event for the next shift. Operators and above add notes.",
+      "roles": [
+        "viewer",
+        "operator",
+        "engineer",
+        "administrator"
+      ]
+    },
+    {
+      "id": "health",
+      "title": "Health",
+      "image": "assets/hmi/health.png",
+      "width": 1084,
+      "height": 232,
+      "alt": "Part of the Health tab: the variables most often outside their limits and most often close to a limit over the last eight hours.",
+      "description": "How the controller has been doing, from the runtime's own cycle history: the variables most often outside their limits, and those most often within 1 % of the band from a limit. Where azeo Watch is installed, its KPIs appear above them. In the demo the eight-hour window also covers time before the controller was turned on.",
+      "roles": [
+        "viewer",
+        "operator",
+        "engineer",
+        "administrator"
+      ]
+    }
+  ]
+}

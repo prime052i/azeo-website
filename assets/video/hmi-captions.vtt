@@ -1,0 +1,142 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.107
+azeo. The operator HMI, tab by tab. Running a model predictive controller (MPC) on a simulated distillation column.
+
+2
+00:00:04.107 --> 00:00:11.141
+Site overview: every controller on the runtime, worst first. One click opens it
+
+3
+00:00:11.141 --> 00:00:15.963
+The top bar: controller state, its last run, and the counts that need the operator
+
+4
+00:00:15.966 --> 00:00:21.937
+Overview: each MV and CV with its limits, value, range and steady-state target
+
+5
+00:00:21.941 --> 00:00:31.510
+Turn on: the HMI asks why, and the reason goes into the event log for the next shift
+
+6
+00:00:31.510 --> 00:00:38.694
+The controller moves reflux, steam and pressure toward the cheapest point within all limits
+
+7
+00:00:38.694 --> 00:00:43.925
+35 simulated minutes later: both product impurities sit at their high limits, C5+ 1.40 and C4 1.20 mol%
+
+8
+00:00:43.927 --> 00:00:47.751
+Up top: all 3 MVs on control, 3 limits held, no give-ups, no bad values
+
+9
+00:00:47.751 --> 00:00:54.346
+Click a limit to change it: the C5+ high limit, from 1.40 to 1.25 mol%
+
+10
+00:00:54.351 --> 00:01:05.043
+Before anything is sent, the engine previews where the column would settle: reflux 26.6 → 28.2 t/h
+
+11
+00:01:05.047 --> 00:01:08.306
+Sent, with the reason. The runtime checks the role and the limits again
+
+12
+00:01:08.306 --> 00:01:13.115
+Trends: history on the left, the controller’s prediction on the right. C5+ comes down to its new limit
+
+13
+00:01:13.115 --> 00:01:18.243
+24 simulated minutes after the change, C5+ is at 1.25 mol%, on its new limit; reflux went up to 28.0 t/h
+
+14
+00:01:18.243 --> 00:01:22.745
+A disturbance in the simulated plant: the feed steps from 60 to 66 t/h
+
+15
+00:01:22.750 --> 00:01:27.362
+The feed is measured, so the controller moves reflux and steam at once, before the products drift
+
+16
+00:01:27.362 --> 00:01:33.188
+Feed 66.0 t/h: reflux 28.0 → 29.5, steam 10.6 → 11.4; C5+ and C4 never moved more than 0.009 mol%
+
+17
+00:01:33.188 --> 00:01:39.507
+The detail panel of a variable: value and limits on one scale, the limit it holds, its rank and the worth of more room
+
+18
+00:01:39.510 --> 00:01:42.930
+Engineers also see and change every tuning entry of the variable here
+
+19
+00:01:42.930 --> 00:01:47.970
+Constraints: why the controller is where it is. Each MV free to move is a degree of freedom
+
+20
+00:01:47.973 --> 00:01:52.588
+The limits it holds, what one more unit of room is worth, and which MVs each limit holds
+
+21
+00:01:52.588 --> 00:02:00.015
+Gain matrix: how each CV moves when an input rises; the shade is the strength for a typical move
+
+22
+00:02:00.015 --> 00:02:04.623
+Click a pair for the step response the controller uses: gain, dead time and settling time
+
+23
+00:02:04.623 --> 00:02:12.988
+Simulation, for engineers: what-if tries limits and tuning from the last cycle. Nothing is sent
+
+24
+00:02:12.988 --> 00:02:16.189
+Here: a wider C4 limit (1.20 → 1.30 mol%) and the steady state the engine would move to
+
+25
+00:02:16.192 --> 00:02:21.491
+The answer holds for the cycle it was tried on. At 60 times real time the next cycle comes within a second, and the HMI says so
+
+26
+00:02:21.491 --> 00:02:27.884
+Tuning, for engineers: one group of settings for every MV or CV side by side
+
+27
+00:02:27.889 --> 00:02:35.128
+A change stays a draft, in amber, until it is reviewed and sent
+
+28
+00:02:35.128 --> 00:02:42.791
+The review shows each value in force, the package value, and what the change would do on the last cycle
+
+29
+00:02:42.791 --> 00:02:47.905
+Events: each change made by a person, with who, when and why. Notes can be added
+
+30
+00:02:47.905 --> 00:02:53.012
+Health: the variables most often outside their limits or close to one, from the runtime’s cycle history
+
+31
+00:02:53.012 --> 00:02:56.820
+Under Overview, the MVs, CVs and DVs sub-tabs list every column of each variable
+
+32
+00:02:56.820 --> 00:03:09.869
+Calculations run every cycle, before or after the controller. Engineers can add one here
+
+33
+00:03:09.869 --> 00:03:22.929
+The runtime checks the formula as it is typed, and every change goes through a review with a reason
+
+34
+00:03:22.929 --> 00:03:27.538
+Added and enabled: each name in the formula shows its value from the last cycle
+
+35
+00:03:27.538 --> 00:03:33.038
+Every value comes from the azeo engine on a simulated column. The simulated plant responds 15 % more strongly than the controller’s model, and its time runs 60 times faster than in a real plant. azeo APC Suite.
+

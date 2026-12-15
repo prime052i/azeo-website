@@ -21,6 +21,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -31,6 +32,7 @@
       <ul>
         <li><a href="index.html" aria-current="page">Home</a></li>
         <li><a href="suite.html">Suite</a></li>
+        <li><a href="operator.html">Operator</a></li>
         <li><a href="demo.html">Demo</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
@@ -39,15 +41,17 @@
 </header>
 
 <main id="main">
-  <section class="hero" aria-labelledby="hero-title">
+<section class="hero" aria-labelledby="hero-title">
     <div class="wrap">
+      <svg class="hero-art" viewBox="0 0 440 300" aria-hidden="true" focusable="false"><path class="grid" d="M40 0V300M80 0V300M120 0V300M160 0V300M200 0V300M240 0V300M280 0V300M320 0V300M360 0V300M400 0V300M0 40H440M0 80H440M0 120H440M0 160H440M0 200H440M0 240H440M0 280H440"/><path class="setpoint" d="M20 112H440"/><g class="trend-fade"><path class="trend" d="M0 285.0 L4 285.9 L8 286.0 L12 285.3 L16 284.3 L20 283.1 L24 282.3 L28 282.0 L32 282.4 L36 283.4 L40 284.6 L44 285.7 L48 286.3 L52 286.2 L56 285.2 L60 283.6 L64 281.8 L68 280.0 L72 278.9 L76 278.5 L80 279.0 L84 280.2 L88 281.9 L92 283.5 L96 284.7 L100 285.3 L104 285.1 L108 284.3 L112 283.0 L116 281.6 L120 280.3 L124 279.3 L128 278.5 L132 278.1 L136 277.7 L140 277.4 L144 276.8 L148 276.1 L152 275.3 L156 274.4 L160 273.7 L164 273.2 L168 272.8 L172 272.7 L176 272.7 L180 272.7 L184 272.8 L188 273.0 L192 273.3 L196 274.1 L200 275.3 L204 277.0 L208 279.1 L212 281.3 L216 283.4 L220 285.0 L224 285.9 L228 286.0 L232 285.3 L236 284.3 L240 283.1 L244 282.3 L248 282.0 L252 282.4 L256 283.4 L260 284.6 L264 285.7 L268 286.3 L272 286.2 L276 285.2 L280 283.6 L284 281.8 L288 280.0 L292 278.9 L296 278.5 L300 279.0 L304 280.2 L308 281.9 L312 283.5 L316 284.7 L320 285.3 L324 285.1 L328 284.3 L332 283.0 L336 281.6 L340 280.3 L344 279.3 L348 278.5 L352 278.1 L356 277.7 L360 277.4 L364 276.8 L368 276.1 L372 275.3 L376 274.4 L380 273.7 L384 273.2 L388 272.8 L392 272.7 L396 272.7 L400 272.7 L404 272.8 L408 273.0 L412 273.3 L416 274.1 L420 275.3 L424 277.0 L428 279.1 L432 281.3 L436 283.4 L440 285.0 L444 285.9 L448 286.0 L452 285.3 L456 284.3 L460 283.1 L464 282.3 L468 282.0 L472 282.4 L476 283.4 L480 284.6 L484 285.7 L488 286.3 L492 286.2 L496 285.2 L500 283.6 L504 281.8 L508 280.0 L512 278.9 L516 278.5 L520 279.0 L524 280.2 L528 281.9 L532 283.5 L536 284.7 L540 285.3 L544 285.1 L548 284.3 L552 283.0 L556 281.6 L560 280.3 L564 279.3 L568 278.5 L572 278.1 L576 277.7 L580 277.4 L584 276.8 L588 276.1 L592 275.3 L596 274.4 L600 273.7 L604 273.2 L608 272.8 L612 272.7 L616 272.7 L620 272.7 L624 272.8 L628 273.0 L632 273.3 L636 274.1 L640 275.3 L644 277.0 L648 279.1 L652 281.3 L656 283.4 L660 285.0"/></g><path class="curve" pathLength="1" d="M20 256 C92 256, 110 40, 182 40 S272 292, 344 184 S398 112, 416 112"/><circle class="curve-end" cx="416" cy="112" r="7"/></svg>
       <p class="eyebrow">azeo APC Suite</p>
       <h1 id="hero-title">Advanced process control, from plant data to a running controller</h1>
       <p class="lead">azeo is an advanced process control suite. Engineers identify models from plant data, build a model
         predictive controller (MPC) and test it offline on the same engine that runs it online. Operators and engineers
         then run and monitor it in a browser.</p>
       <div class="actions">
-        <a class="button primary" href="demo.html">Watch the demos</a>
+        <a class="button primary" href="demo.html">Watch the demo</a>
+        <a class="button secondary" href="operator.html">See the operator HMI</a>
         <a class="button secondary" href="suite.html">What is in the suite</a>
       </div>
       <figure class="video">
@@ -67,49 +71,65 @@
     </div>
   </section>
 
+  <section class="facts" aria-label="The suite in numbers">
+    <ul>
+      <li class="ac-data"><span class="num" data-count="6">6</span><span class="what">workflow steps, from plant data to daily operation</span></li>
+      <li class="ac-models"><span class="num" data-count="4">4</span><span class="what">identification methods, side by side: FIR, ARX, subspace and transfer functions</span></li>
+      <li class="ac-ctrl"><span class="num" data-count="1">1</span><span class="what">controller engine, the same offline in simulation and online at the plant</span></li>
+      <li class="ac-operate"><span class="num" data-count="4">4</span><span class="what">roles, checked on every request: viewer, operator, engineer and administrator</span></li>
+    </ul>
+  </section>
+
   <section class="section" aria-labelledby="why-title">
     <div class="wrap">
       <h2 id="why-title">What azeo gives you</h2>
       <p class="intro">One suite for the whole job, from the first step test data to the controller in daily use.</p>
       <div class="cards">
-        <article class="card">
+        <article class="card ac-data">
+          <span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 20h18"/><path d="M6 16v-4M11 16V6M16 16V9M20 16v-2"/></svg></span>
           <h3>Models from your plant data</h3>
           <p>Prepare plant history, then identify step-response models with several methods side by side (FIR, ARX,
             subspace and transfer functions), check them against data they were not fitted on and assemble the
             controller's model.</p>
         </article>
-        <article class="card">
+        <article class="card ac-ctrl">
+          <span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/></svg></span>
           <h3>Test before it reaches the plant</h3>
           <p>Simulate the controller and compare tunings with What-If, case beside case, on a model that can differ from
             the controller's own. The simulation runs the same engine the plant will run.</p>
         </article>
-        <article class="card">
+        <article class="card ac-models">
+          <span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12h.01"/></svg></span>
           <h3>Economics within the limits</h3>
           <p>Each cycle the controller finds the most economic steady state that the limits allow, ranked by importance,
             and plans the moves of its manipulated variables to get there.</p>
         </article>
-        <article class="card">
+        <article class="card ac-operate">
+          <span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
           <h3>Safe to run and easy to follow</h3>
           <p>Controller packages are signed, connections use HTTPS, every action needs the right role and every online
-            change is recorded under its author's name. Operators see what the controller does and why.</p>
+            change is recorded under its author's name. Operators see what needs them first, and why.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="flow-title">
+  <section class="section tint" aria-labelledby="flow-title">
     <div class="wrap">
       <h2 id="flow-title">The workflow</h2>
       <p class="intro">azeo Builder takes you through the steps in order. Each step keeps its results in the project, so
         you can go back and change one without starting again.</p>
-      <ol class="steps">
-        <li><strong>Prepare data</strong><span>Import plant history, clean it, and mark the slices to leave out.</span></li>
-        <li><strong>Identify models</strong><span>Estimate how each controlled variable responds to each input.</span></li>
-        <li><strong>Build the controller</strong><span>Variables, limits, economics, subcontrollers and calculations.</span></li>
-        <li><strong>Simulate and tune</strong><span>Run scenarios and compare tunings with What-If.</span></li>
-        <li><strong>Deploy</strong><span>Sign a package, map its tags and load it on the online server.</span></li>
-        <li><strong>Operate and monitor</strong><span>Run it from a browser and follow its performance over time.</span></li>
-      </ol>
+      <div class="workflow">
+        <div class="workflow-track" aria-hidden="true"><span></span></div>
+        <ol class="steps">
+          <li><span class="phase">Data</span><strong>Prepare data</strong><span>Import plant history, clean it, and mark the slices to leave out.</span></li>
+          <li><span class="phase">Models</span><strong>Identify models</strong><span>Estimate how each controlled variable responds to each input.</span></li>
+          <li><span class="phase">Controller</span><strong>Build the controller</strong><span>Variables, limits, economics, subcontrollers and calculations.</span></li>
+          <li><span class="phase">Controller</span><strong>Simulate and tune</strong><span>Run scenarios and compare tunings with What-If.</span></li>
+          <li><span class="phase">Deploy</span><strong>Deploy</strong><span>Sign a package, map its tags and load it on the online server.</span></li>
+          <li><span class="phase">Operate</span><strong>Operate and monitor</strong><span>Run it from the operator HMI and follow its performance over time.</span></li>
+        </ol>
+      </div>
     </div>
   </section>
 
@@ -117,16 +137,24 @@
     <div class="wrap">
       <h2 id="more-title">Find out more</h2>
       <div class="links-row">
-        <a class="card link-card" href="suite.html">
+        <a class="card link-card ac-ctrl" href="suite.html">
+          <span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>
           <h3>The suite</h3>
-          <p>Each component: azeo Builder, the online server and its MPC engine, the gateway, the Operator app, azeo
+          <p>Each component: azeo Builder, the online server and its MPC engine, the gateway, the operator HMI, azeo
             Watch, azeo Historian and azeo Control Center.</p>
         </a>
-        <a class="card link-card" href="demo.html">
-          <h3>Demos</h3>
-          <p>The Builder and Operator videos, and an interactive page where you change the tuning yourself.</p>
+        <a class="card link-card ac-operate" href="operator.html">
+          <span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M6.5 12l3-3 3 2 5-4"/></svg></span>
+          <h3>The operator HMI</h3>
+          <p>The browser screen operators run the controllers from, tab by tab.</p>
         </a>
-        <a class="card link-card" href="contact.html">
+        <a class="card link-card ac-deploy" href="demo.html">
+          <span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/></svg></span>
+          <h3>Demo</h3>
+          <p>The Builder video, and an interactive page where you change the tuning yourself.</p>
+        </a>
+        <a class="card link-card ac-site" href="contact.html">
+          <span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 5h16v11H10l-6 4z"/><path d="M8 10h8"/></svg></span>
           <h3>Talk to us</h3>
           <p>How to get in touch about azeo for your plant.</p>
         </a>
@@ -141,6 +169,7 @@
     <nav aria-label="Footer">
       <ul>
         <li><a href="suite.html">Suite</a></li>
+        <li><a href="operator.html">Operator</a></li>
         <li><a href="demo.html">Demo</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>

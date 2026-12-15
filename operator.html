@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The operator HMI: run azeo controllers from a browser | azeo</title>
+<meta name="description" content="The azeo operator HMI: the browser screen where operators and engineers run model predictive controllers, with what needs the operator first, range bars, explanations and a reason for every change.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1B2F6B">
+<link rel="canonical" href="https://prime052i.github.io/azeo-website/operator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="azeo">
+<meta property="og:title" content="The azeo operator HMI, tab by tab">
+<meta property="og:description" content="What needs the operator first, grey unless it matters, range bars, explanations of every move, and a reason for every change.">
+<meta property="og:url" content="https://prime052i.github.io/azeo-website/operator.html">
+<meta property="og:image" content="https://prime052i.github.io/azeo-website/assets/og-hmi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The overview of the azeo operator HMI for a simulated distillation column controller: its MVs and CVs with limits, values and range bars.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/azeo-mark.svg" alt="" width="34" height="34">azeo</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="suite.html">Suite</a></li>
+        <li><a href="operator.html" aria-current="page">Operator</a></li>
+        <li><a href="demo.html">Demo</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <svg class="hero-art" viewBox="0 0 440 300" aria-hidden="true" focusable="false"><path class="grid" d="M40 0V300M80 0V300M120 0V300M160 0V300M200 0V300M240 0V300M280 0V300M320 0V300M360 0V300M400 0V300M0 40H440M0 80H440M0 120H440M0 160H440M0 200H440M0 240H440M0 280H440"/><path class="setpoint" d="M20 112H440"/><g class="trend-fade"><path class="trend" d="M0 285.0 L4 285.9 L8 286.0 L12 285.3 L16 284.3 L20 283.1 L24 282.3 L28 282.0 L32 282.4 L36 283.4 L40 284.6 L44 285.7 L48 286.3 L52 286.2 L56 285.2 L60 283.6 L64 281.8 L68 280.0 L72 278.9 L76 278.5 L80 279.0 L84 280.2 L88 281.9 L92 283.5 L96 284.7 L100 285.3 L104 285.1 L108 284.3 L112 283.0 L116 281.6 L120 280.3 L124 279.3 L128 278.5 L132 278.1 L136 277.7 L140 277.4 L144 276.8 L148 276.1 L152 275.3 L156 274.4 L160 273.7 L164 273.2 L168 272.8 L172 272.7 L176 272.7 L180 272.7 L184 272.8 L188 273.0 L192 273.3 L196 274.1 L200 275.3 L204 277.0 L208 279.1 L212 281.3 L216 283.4 L220 285.0 L224 285.9 L228 286.0 L232 285.3 L236 284.3 L240 283.1 L244 282.3 L248 282.0 L252 282.4 L256 283.4 L260 284.6 L264 285.7 L268 286.3 L272 286.2 L276 285.2 L280 283.6 L284 281.8 L288 280.0 L292 278.9 L296 278.5 L300 279.0 L304 280.2 L308 281.9 L312 283.5 L316 284.7 L320 285.3 L324 285.1 L328 284.3 L332 283.0 L336 281.6 L340 280.3 L344 279.3 L348 278.5 L352 278.1 L356 277.7 L360 277.4 L364 276.8 L368 276.1 L372 275.3 L376 274.4 L380 273.7 L384 273.2 L388 272.8 L392 272.7 L396 272.7 L400 272.7 L404 272.8 L408 273.0 L412 273.3 L416 274.1 L420 275.3 L424 277.0 L428 279.1 L432 281.3 L436 283.4 L440 285.0 L444 285.9 L448 286.0 L452 285.3 L456 284.3 L460 283.1 L464 282.3 L468 282.0 L472 282.4 L476 283.4 L480 284.6 L484 285.7 L488 286.3 L492 286.2 L496 285.2 L500 283.6 L504 281.8 L508 280.0 L512 278.9 L516 278.5 L520 279.0 L524 280.2 L528 281.9 L532 283.5 L536 284.7 L540 285.3 L544 285.1 L548 284.3 L552 283.0 L556 281.6 L560 280.3 L564 279.3 L568 278.5 L572 278.1 L576 277.7 L580 277.4 L584 276.8 L588 276.1 L592 275.3 L596 274.4 L600 273.7 L604 273.2 L608 272.8 L612 272.7 L616 272.7 L620 272.7 L624 272.8 L628 273.0 L632 273.3 L636 274.1 L640 275.3 L644 277.0 L648 279.1 L652 281.3 L656 283.4 L660 285.0"/></g><path class="curve" pathLength="1" d="M20 256 C92 256, 110 40, 182 40 S272 292, 344 184 S398 112, 416 112"/><circle class="curve-end" cx="416" cy="112" r="7"/></svg>
+      <p class="eyebrow">Operator HMI</p>
+      <h1 id="hero-title">The operator HMI: what needs you comes first</h1>
+      <p class="lead">The screen operators and engineers run the controllers from, in a browser. It ranks what needs the
+        operator, keeps the normal state grey, and explains what holds each variable. Every value comes from the online server,
+        or is counted or averaged from those values in the browser (the effort and objective trends since the page
+        opened).</p>
+      <div class="actions">
+        <a class="button primary" href="#tour">Tab by tab</a>
+        <a class="button secondary" href="suite.html#operator">The HMI in the suite</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="video-title">
+    <div class="wrap">
+      <h2 id="video-title">A tour of the HMI</h2>
+      <p class="intro">The captions are part of the picture, so they show in every player. The video also has a captions
+        track with the same text, off by default.</p>
+      <figure class="video">
+        <video data-optional controls playsinline preload="metadata" poster="assets/video/hmi-poster.jpg" width="1920" height="1080"
+          aria-describedby="hmi-video-caption">
+          <source src="assets/video/hmi-tour.mp4" type="video/mp4" media="(min-width: 1000px)">
+          <source src="assets/video/hmi-tour-720p.mp4" type="video/mp4">
+          <source src="assets/video/hmi-tour.webm" type="video/webm">
+          <track kind="captions" src="assets/video/hmi-captions.vtt" srclang="en" label="English (text of the on-screen captions)">
+          Your browser cannot play this video. <a href="assets/video/hmi-tour.mp4">Download it (MP4)</a>.
+        </video>
+        <figcaption id="hmi-video-caption">3 minutes 33 seconds. The operator HMI on a controller of a simulated distillation column: its tabs,
+          the detail panel of a variable, and a limit change with its preview and reason.</figcaption>
+      </figure>
+      <p class="pending" hidden>This video is being prepared and will appear here soon.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="glance-title">
+    <div class="wrap">
+      <h2 id="glance-title">At a glance</h2>
+      <p class="intro">Built for a console at arm's length: comfortable rows by default and compact rows when wanted, light
+        and dark themes, and keys to find a tag and move along the rows.</p>
+      <div class="cards">
+        <article class="card ac-deploy">
+          <span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg></span>
+          <h3>What needs you, first</h3>
+          <p>The overview starts with the four most serious cards, worst first, with the rest one click away: a controller that shed, with the reason; a bad value, with the last good value the controller uses; a limit given up, in order of rank; an MV taken away from the controller.</p>
+        </article>
+        <article class="card ac-site">
+          <span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12h.01"/></svg></span>
+          <h3>Grey unless it matters</h3>
+          <p>Normal is grey, so the exceptions stand out: blue for a limit that holds, amber for a limit given up or an MV taken away, red for a bad value, and a dashed outline for off.</p>
+        </article>
+        <article class="card ac-ctrl">
+          <span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 4v4M5 12v8M12 4v10M12 18v2M19 4v2M19 10v10"/><circle cx="5" cy="10" r="2"/><circle cx="12" cy="16" r="2"/><circle cx="19" cy="8" r="2"/></svg></span>
+          <h3>Range bars</h3>
+          <p>Each row's bar is scaled to the engineering limits. It shows the operator band, the design limits from the controller's package as ticks where the operator band is tighter, the steady-state target and the value.</p>
+        </article>
+        <article class="card ac-operate">
+          <span class="icon-chip" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
+          <h3>A reason for every change</h3>
+          <p>Limit, service and on/off changes need a reason, and a limit change shows the new steady state before it is applied. Turning a controller off never waits for a reason.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tour" aria-labelledby="tour-title">
+    <div class="wrap">
+      <h2 id="tour-title">Tab by tab</h2>
+      <p class="intro">Each tab of a controller, with the dialogs and panels opened from it, as the HMI shows it. The
+        plant is simulated at 60 times real time, so the clocks in the pictures move fast. Select a picture to see it larger. What each person can
+        see and change depends on their role, and the online server checks it on every request.</p>
+      <ul class="gallery" id="hmi-gallery" data-tour="assets/hmi/tour.json"></ul>
+      <p class="pending gallery-note" id="hmi-gallery-pending" hidden>The tab-by-tab pictures are being prepared and will appear here soon.</p>
+      <noscript><p class="pending">The tab-by-tab pictures need JavaScript. The video above shows the same tabs.</p></noscript>
+      <dialog class="lightbox" id="hmi-lightbox" aria-labelledby="hmi-lightbox-title">
+        <div class="lightbox-head">
+          <h2 id="hmi-lightbox-title">Tab</h2>
+          <form method="dialog"><button class="lightbox-close" type="submit">Close</button></form>
+        </div>
+        <div class="lightbox-shot"><img id="hmi-lightbox-img" src="assets/azeo-mark.svg" alt=""></div>
+        <div class="lightbox-text">
+          <p id="hmi-lightbox-text"></p>
+          <div class="roles-row"><span class="roles-label" aria-hidden="true">Roles:</span><ul class="roles" id="hmi-lightbox-roles" aria-label="Roles"></ul></div>
+          <p><a class="lightbox-full" id="hmi-lightbox-full" href="assets/azeo-mark.svg">Open the full-size picture</a></p>
+        </div>
+      </dialog>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 azeo</p>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="suite.html">Suite</a></li>
+        <li><a href="operator.html">Operator</a></li>
+        <li><a href="demo.html">Demo</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
