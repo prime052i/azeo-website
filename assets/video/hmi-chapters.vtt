@@ -1,0 +1,81 @@
+WEBVTT
+
+intro
+00:00:00.000 --> 00:00:04.607
+Introduction
+
+site-overview
+00:00:04.607 --> 00:00:11.641
+Site overview
+
+overview
+00:00:11.641 --> 00:00:22.441
+Overview and the top bar
+
+turn-on-dialog
+00:00:22.441 --> 00:00:32.010
+Turn on, with a reason
+
+controller-at-work
+00:00:32.010 --> 00:00:48.251
+The controller at work
+
+limit-dialog
+00:00:48.251 --> 00:01:08.806
+Change a limit, with a preview
+
+trends
+00:01:08.806 --> 00:01:18.743
+Trends
+
+feedforward
+00:01:18.743 --> 00:01:33.688
+A feed disturbance
+
+detail-panel
+00:01:33.688 --> 00:01:43.430
+Variable detail
+
+constraints
+00:01:43.430 --> 00:01:53.088
+Constraints
+
+gain-matrix
+00:01:53.088 --> 00:02:05.123
+Gain matrix
+
+simulation
+00:02:05.123 --> 00:02:21.991
+Simulation (what-if)
+
+tuning
+00:02:21.991 --> 00:02:35.628
+Tuning
+
+tuning-dialog
+00:02:35.628 --> 00:02:43.291
+Review and send
+
+events
+00:02:43.291 --> 00:02:48.405
+Events
+
+health
+00:02:48.405 --> 00:02:53.512
+Health
+
+lists
+00:02:53.512 --> 00:02:57.320
+MV, CV and DV lists
+
+calculations
+00:02:57.320 --> 00:03:01.950
+Calculations
+
+calculation-editor
+00:03:01.950 --> 00:03:28.038
+New calculation
+
+closing
+00:03:28.038 --> 00:03:33.030
+Closing

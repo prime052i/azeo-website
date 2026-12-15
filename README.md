@@ -28,13 +28,13 @@ it works from any address, and from the files on disk.
 
 | File | What it is |
 | --- | --- |
-| `index.html` | Home: what azeo is, the azeo Builder video, what it gives you, the workflow |
+| `index.html` | Home: what azeo is, the azeo Builder video, what it gives you, the workflow; its first button opens the operator HMI tour |
 | `suite.html` | One section per component, and security |
-| `operator.html` | The operator HMI: a video tour and the tab-by-tab gallery (from `assets/hmi/tour.json`) |
-| `demo.html` | The azeo Builder video and the interactive tuning page, with a link to the operator HMI page |
+| `operator.html` | The operator HMI: a video tour with chapters (`#video`) and the tab-by-tab gallery (`#tour`, from `assets/hmi/tour.json`) |
+| `demo.html` | The demos: links to the operator HMI tour, the azeo Builder video (`#builder-video`) and the interactive tuning page (`#try`) |
 | `contact.html` | "Talk to us" |
-| `404.html` | Shown by GitHub Pages for an address that does not exist |
-| `assets/tuning-demo.html` | The interactive tuning page (one self-contained file), embedded in `demo.html` |
+| `404.html` | Shown by GitHub Pages for an address that does not exist; its links are absolute paths under `/azeo-website/` (below) |
+| `assets/tuning-demo.html` | The interactive tuning page (one self-contained file), embedded in `demo.html`; opened on its own it shows links back to the site |
 | `robots.txt`, `sitemap.xml`, `.nojekyll` | For search engines; `.nojekyll` makes GitHub Pages serve the files as they are |
 
 ## File sizes
@@ -45,11 +45,16 @@ it works from any address, and from the files on disk.
 | `assets/video/builder-demo-720p.mp4` (smaller screens) | 1.8 MiB |
 | `assets/video/builder-demo.webm` (fallback) | 4.3 MiB |
 | `assets/video/builder-poster.jpg`, `builder-captions.vtt` | 197 KiB, 2 KiB |
+| `assets/video/hmi-tour-720p.mp4` (the operator tour's download and phone file), `hmi-chapters.vtt` | 3.6 MiB, 1 KiB |
 | `assets/tuning-demo.html` | 563 KiB (about 76 KiB with gzip, which GitHub Pages applies) |
 | `assets/og-card.png` (the picture for shared links, 1200 x 630) | 185 KiB |
 | `assets/og-hmi.png` (the operator HMI page's picture for shared links, 1200 x 630) | 164 KiB |
 | The HTML pages, CSS, script and icons | about 50 KiB together |
 | Whole site without the operator HMI's video and pictures | about 11 MiB |
+
+Each video has a visible *Download the video* link to its 720p MP4, with the `download` attribute (same origin, so the
+browser saves it) and its size in MB (1.9 MB for the Builder video, 3.8 MB for the operator tour): change the label
+when a video changes.
 
 GitHub Pages allows files up to 100 MiB and a site up to 1 GB, so keep each video well under that.
 
@@ -58,7 +63,12 @@ GitHub Pages allows files up to 100 MiB and a site up to 1 GB, so keep each vide
 `operator.html` expects these files, and shows a "being prepared" note in place of each part until they exist:
 
 - the video: `assets/video/hmi-tour.mp4` and `hmi-tour.webm`, the poster `assets/video/hmi-poster.jpg` and the captions
-  `assets/video/hmi-captions.vtt` (the captions are burned in, so the track is not on by default);
+  `assets/video/hmi-captions.vtt` (the captions are burned in, so the track is not on by default); the video has no
+  sound, so it is `muted` and a chapter link may start it;
+- the chapters: the list under the video in `operator.html` (`<a id="chapter-x" data-start="seconds"
+  href="assets/video/hmi-tour-720p.mp4#t=seconds">`) and the same chapters in `assets/video/hmi-chapters.vtt` (cue
+  identifiers are the chapter ids). Keep the two in step; the site check compares them. A chapter link seeks the player
+  and plays; without the script it opens the video file at that time;
 - the tour: `assets/hmi/tour.json` and its pictures in `assets/hmi/`. `site.js` renders one card per tab; a picture opens
   larger in a `<dialog>`. Without JavaScript a note points to the video.
 
@@ -69,6 +79,7 @@ GitHub Pages allows files up to 100 MiB and a site up to 1 GB, so keep each vide
   "tabs": [
     {
       "id": "overview",
+      "chapter": "overview",
       "title": "Overview",
       "image": "assets/hmi/overview.png",
       "width": 1920,
@@ -81,9 +92,17 @@ GitHub Pages allows files up to 100 MiB and a site up to 1 GB, so keep each vide
 }
 ```
 
-Every member except `id` is required; `width` and `height` are the picture's pixels (they reserve its space, so the
-page does not move as it loads); `roles` are those of the four that see the tab. A tab with a missing or unknown member
-is left out, and the site check fails on it.
+Every member except `id` and `chapter` is required; `width` and `height` are the picture's pixels (they reserve its
+space, so the page does not move as it loads); `roles` are those of the four that see the tab. A tab with a missing or
+unknown member is left out, and the site check fails on it.
+
+- `id` (a-z, 0-9 and `-`, unique) gives the card its address: `operator.html#overview` goes to the card,
+  `operator.html#view-overview` opens its picture, and the list of screens above the gallery links to each card.
+- `chapter` names a chapter of the video; the card and its enlarged picture then carry *Watch this part (m:ss)*, which
+  seeks the video there and plays it. The pictures keep the order of the HMI's tabs, not the video's.
+- The enlarged picture has Previous and Next (buttons, the arrow keys, a sideways swipe), keeps Tab inside it, closes
+  with Escape, a click outside it or the phone's Back, and gives the focus back to the card shown last.
+- `operator.html#chapter-x` or `#t=seconds` seeks the video there without playing it.
 
 ## Preview locally
 
@@ -108,9 +127,10 @@ Every page carries absolute `og:url`, `og:image` and canonical addresses for tha
 `robots.txt` only counts at the root of a domain, so on a project site it is ignored until the site has its own domain;
 `sitemap.xml` can be submitted to search engines directly.
 
-The 404 page uses relative links, so it is styled correctly for a missing page at the site's top level
-(`.../azeo-website/missing.html`); for a missing page in a sub-folder its styles may not load. With a custom domain
-(below) this is the same for every top-level address.
+GitHub Pages serves `404.html` for a missing address at any depth, so its links, stylesheet and script are absolute
+paths under `/azeo-website/` (the one exception to relative links): it is styled and its links work at
+`.../azeo-website/a/b/missing` too. Opened from the files on disk it shows unstyled. If the site moves to its own
+domain (below), replace `/azeo-website/` in `404.html` with `/`.
 
 ## A custom domain later
 
@@ -121,7 +141,8 @@ The 404 page uses relative links, so it is styled correctly for a missing page a
    the bare domain, `A` records to GitHub Pages' addresses as listed in GitHub's documentation ("Managing a custom
    domain for your GitHub Pages site").
 4. When the certificate is ready, tick **Enforce HTTPS**.
-5. Replace `https://prime052i.github.io/azeo-website/` in the pages, `robots.txt` and `sitemap.xml` with the new address.
+5. Replace `https://prime052i.github.io/azeo-website/` in the pages, `robots.txt` and `sitemap.xml` with the new address,
+   and `/azeo-website/` in `404.html` with `/`.
 
 ## Where the content comes from
 

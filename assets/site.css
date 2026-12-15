@@ -81,6 +81,7 @@ a:hover { text-decoration-thickness: 2px; }
   background: var(--surface); color: var(--text); padding: 10px 14px; border-radius: 6px; box-shadow: var(--shadow);
 }
 .skip-link:focus { top: 8px; }
+main:focus { outline: none; } /* the skip link's target: focusable, without a ring around the whole page */
 
 .wrap { max-width: var(--wrap); margin: 0 auto; }
 
@@ -105,8 +106,9 @@ a:hover { text-decoration-thickness: 2px; }
   .site-header .wrap { gap: 0; padding-bottom: 7px; }
   .site-nav { margin-left: 0; width: 100%; }
   .site-nav ul { justify-content: space-between; gap: 0; }
-  .site-nav a { padding: 0 7px; font-size: 15px; }
+  .site-nav a { padding: 0 6px; font-size: 15px; }
 }
+@media (max-width: 400px) { .nav-extra { display: none; } } /* "Operator HMI" is "Operator" on a narrow phone */
 
 /* Hero: a gradient (blue, navy, deep teal) that moves once as the page loads, under a still grid. Every decorative
    motion on the site ends within 5 seconds and nothing loops (WCAG 2.2.2). The layers are transformed, never
@@ -186,6 +188,8 @@ figure.video video a { color: #9CCBFA; }
 .hero figure.video video { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18), 0 18px 50px rgba(0, 0, 0, 0.35); }
 figure.video figcaption { font-size: 15px; margin-top: 10px; color: var(--muted); max-width: 80ch; }
 .hero figure.video figcaption { color: var(--hero-muted); }
+.hero .video-label { margin: 28px 0 10px; font-weight: 600; color: var(--hero-muted); }
+.hero .video-label + figure.video { margin-top: 0; }
 
 /* Facts under the home page's hero: numbers that the page itself states */
 .facts { padding: 0 var(--pad); margin-top: -22px; position: relative; z-index: 1; }
@@ -325,6 +329,9 @@ p { margin: 0 0 14px; }
 .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 32px; }
 @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
 .more { margin: 14px 0 0; font-weight: 600; }
+.page-list { margin: 0; padding-left: 20px; }
+.page-list li { margin: 4px 0; }
+.more a, .download a, .to-top a, .watch-part { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* Demo page */
 .video-grid { display: grid; gap: 32px; }
@@ -334,11 +341,45 @@ p { margin: 0 0 14px; }
 @media (max-width: 520px) { .azeo-demo { height: 7300px; } }
 .note { border-left: 4px solid var(--brand); background: var(--surface); padding: 14px 18px; border-radius: 0 8px 8px 0; max-width: 80ch; }
 .note p:last-child { margin-bottom: 0; }
+.skip-frame:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip-frame:focus { display: inline-block; margin: 0 0 10px; }
+/* link cards that open with the video's poster */
+.poster-card { padding: 0; overflow: hidden; }
+.poster-card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 1px solid var(--line); }
+.poster-card h3, .poster-card p { margin-left: 20px; margin-right: 20px; }
+.poster-card h3 { margin-top: 16px; }
+.poster-card p { margin-bottom: 20px; }
+.hub-more { margin: 14px 0 0; }
+
+/* Operator page: the video's download line, its chapters, the list of screens */
+figure.video .download { margin: 4px 0 0; font-size: 15px; font-weight: 600; }
+.hero figure.video .download a { color: #FFFFFF; }
+/* on a short screen the tour's player is narrowed so that, after a jump to #video, its controls are on the screen */
+#video figure.video { max-width: max(560px, calc((100vh - 240px) * 16 / 9)); }
+.chapters { margin-top: 18px; }
+.chapters h3 { margin-bottom: 8px; }
+.chapters ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px 24px; }
+@media (min-width: 700px) { .chapters ol { grid-template-columns: 1fr 1fr; grid-auto-flow: column; grid-template-rows: repeat(10, auto); } }
+.chapters a {
+  display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 6px;
+  color: var(--text); text-decoration: none; border: 1px solid transparent;
+}
+.chapters a:hover { background: var(--chip); }
+.chapters a[aria-current] { border-color: var(--line); background: var(--surface); font-weight: 600; }
+.chapters .t { font-variant-numeric: tabular-nums; color: var(--link); font-weight: 600; min-width: 3.2em; }
+.jump ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0 0 22px; padding: 0; }
+.jump a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; font-size: 15px;
+  background: var(--chip); color: var(--chip-text); text-decoration: none; border: 1px solid var(--line);
+}
+.jump a:hover { border-color: var(--link); }
+.to-top { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 18px 0 0; }
 
 /* Operator page: the tab-by-tab gallery and its lightbox */
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; list-style: none; margin: 0; padding: 0; }
 @media (max-width: 400px) { .gallery { grid-template-columns: 1fr; } }
-.gallery .card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.gallery .card { padding: 0; overflow: hidden; display: flex; flex-direction: column; scroll-margin-top: 16px; }
+.gallery .card:hover { transform: none; box-shadow: var(--shadow); } /* only the picture opens; the card does not lift */
 .shot-button {
   display: block; width: 100%; padding: 0; margin: 0; border: 0; border-bottom: 1px solid var(--line); background: var(--surface-2);
   cursor: zoom-in; position: relative;
@@ -346,12 +387,18 @@ p { margin: 0 0 14px; }
 .shot-button img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; }
 .shot-button::after {
   content: "Open larger"; position: absolute; right: 10px; bottom: 10px; font: 600 13px/1 var(--sans); color: #FFFFFF;
-  background: rgba(27, 47, 107, 0.92); padding: 7px 10px; border-radius: 999px; opacity: 0; transition: opacity 0.2s;
+  background: rgba(27, 47, 107, 0.92); padding: 7px 10px; border-radius: 999px; opacity: 0.8; transition: opacity 0.2s;
 }
 .shot-button:hover::after, .shot-button:focus-visible::after { opacity: 1; transition: none; }
 .shot-button:focus-visible { outline: none; box-shadow: inset 0 0 0 3px var(--focus, #0F6CBD), inset 0 0 0 5px #FFFFFF; }
 @media (hover: none) { .shot-button::after { opacity: 1; } }
-.shot-body { padding: 16px 18px 18px; }
+.shot-body { padding: 16px 18px 12px; flex: 1; display: flex; flex-direction: column; }
+.shot-body h3:focus { outline: none; }
+.shot-body h3:focus-visible { outline: 3px solid var(--focus); }
+.watch-row { margin: 6px 0 0; }
+.shot-body .watch-row { margin-top: auto; padding-top: 6px; }
+.watch-part { font-weight: 600; gap: 8px; }
+.watch-part::before { content: ""; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent currentColor; }
 .shot-body h3 { display: flex; align-items: center; gap: 10px; }
 .shot-body .num {
   display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font-size: 13px; flex: none;
@@ -369,18 +416,27 @@ dialog.lightbox {
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
 }
 dialog.lightbox::backdrop { background: rgba(8, 14, 34, 0.78); }
-dialog.lightbox[open] { animation: zoom-in 0.2s ease-out; }
-@keyframes zoom-in { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: none; } }
-.lightbox-head { display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 18px; border-bottom: 1px solid var(--line); }
-.lightbox-head h2 { font-size: 19px; margin: 0; flex: 1; }
+dialog.lightbox[open] { animation: lightbox-in 0.2s ease-out; }
+@keyframes lightbox-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+/* the head stays at the top while a phone scrolls the dialog, so Close and Next are always in reach */
+.lightbox-head {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 12px 10px 18px; border-bottom: 1px solid var(--line);
+  position: sticky; top: 0; z-index: 1; background: var(--surface);
+}
+.lightbox-head h2 { font-size: 19px; margin: 0; flex: 1 1 12ch; min-width: 0; }
 .lightbox-head h2::after { display: none; }
-.lightbox-close {
+.lightbox-count { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lightbox-nav { display: flex; gap: 8px; margin-left: auto; }
+.lightbox-nav form { margin: 0; }
+.lightbox-btn {
   min-width: 44px; min-height: 44px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text);
   font: 600 15px var(--sans); cursor: pointer; padding: 0 14px;
 }
-.lightbox-close:hover { background: var(--chip); }
+.lightbox-btn:hover:not(:disabled) { background: var(--chip); }
+.lightbox-btn:disabled { opacity: 0.45; cursor: default; }
+.lightbox-text form { margin: 4px 0 0; }
 .lightbox img { display: block; width: 100%; height: auto; max-height: calc(94vh - 230px); object-fit: contain; background: var(--surface-2); }
-.lightbox-shot { background: var(--surface-2); }
+.lightbox-shot { background: var(--surface-2); touch-action: pan-y pinch-zoom; } /* a sideways swipe turns the page */
 .lightbox-text { padding: 12px 18px 16px; }
 .lightbox-text p { color: var(--muted); }
 .lightbox-full { display: inline-flex; min-height: 44px; align-items: center; font-weight: 600; }
@@ -390,10 +446,19 @@ dialog.lightbox[open] { animation: zoom-in 0.2s ease-out; }
   .lightbox img { max-height: calc(94vh - 70px); align-self: start; }
   .lightbox-text { border-left: 1px solid var(--line); overflow: auto; max-height: calc(94vh - 70px); }
 }
+.lightbox-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.lightbox-zoom { display: none; }
 @media (max-width: 699px) {
-  .lightbox-shot { overflow: auto; }
-  .lightbox-shot img { width: 960px; max-width: none; max-height: none; height: auto; }
+  .lightbox-head { padding-left: 14px; }
+  .lightbox-zoom { display: inline-flex; align-items: center; }
+  /* zoomed: the picture at a readable size, panned with a finger (the swipe to the next picture pauses) */
+  .lightbox-shot.zoomed { overflow: auto; touch-action: pan-x pan-y pinch-zoom; max-height: 70vh; }
+  .lightbox-shot.zoomed img { width: 960px; max-width: none; max-height: none; }
 }
+/* after "Watch this part": the way back to the card */
+.back-to-card { margin: 10px 0 0; font-weight: 600; }
+.back-to-card a { display: inline-flex; align-items: center; min-height: 44px; }
+.back-to-card a::before { content: "\2190\00a0"; }
 
 /* Scroll reveal: set by the script only for parts below the fold, so nothing visible ever blinks */
 .reveal-wait { opacity: 0; transform: translateY(14px); }

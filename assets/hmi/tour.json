@@ -4,6 +4,7 @@
   "tabs": [
     {
       "id": "site-overview",
+      "chapter": "site-overview",
       "title": "Site overview",
       "image": "assets/hmi/site-overview.png",
       "width": 1920,
@@ -19,6 +20,7 @@
     },
     {
       "id": "overview",
+      "chapter": "overview",
       "title": "Overview",
       "image": "assets/hmi/overview.png",
       "width": 1920,
@@ -34,6 +36,7 @@
     },
     {
       "id": "mvs",
+      "chapter": "lists",
       "title": "MVs",
       "image": "assets/hmi/mvs.png",
       "width": 1920,
@@ -49,6 +52,7 @@
     },
     {
       "id": "cvs",
+      "chapter": "lists",
       "title": "CVs",
       "image": "assets/hmi/cvs.png",
       "width": 1920,
@@ -64,6 +68,7 @@
     },
     {
       "id": "dvs",
+      "chapter": "lists",
       "title": "DVs",
       "image": "assets/hmi/dvs.png",
       "width": 1920,
@@ -79,6 +84,7 @@
     },
     {
       "id": "detail-panel",
+      "chapter": "detail-panel",
       "title": "Variable detail",
       "image": "assets/hmi/detail-panel.png",
       "width": 1920,
@@ -94,6 +100,7 @@
     },
     {
       "id": "turn-on-dialog",
+      "chapter": "turn-on-dialog",
       "title": "Turn on",
       "image": "assets/hmi/turn-on-dialog.png",
       "width": 1920,
@@ -108,6 +115,7 @@
     },
     {
       "id": "limit-dialog",
+      "chapter": "limit-dialog",
       "title": "Change limits",
       "image": "assets/hmi/limit-dialog.png",
       "width": 1920,
@@ -122,6 +130,7 @@
     },
     {
       "id": "trends",
+      "chapter": "trends",
       "title": "Trends",
       "image": "assets/hmi/trends.png",
       "width": 1920,
@@ -137,6 +146,7 @@
     },
     {
       "id": "constraints",
+      "chapter": "constraints",
       "title": "Constraints",
       "image": "assets/hmi/constraints.png",
       "width": 1920,
@@ -152,6 +162,7 @@
     },
     {
       "id": "gain-matrix",
+      "chapter": "gain-matrix",
       "title": "Gain matrix",
       "image": "assets/hmi/gain-matrix.png",
       "width": 1920,
@@ -167,6 +178,7 @@
     },
     {
       "id": "calculations",
+      "chapter": "calculations",
       "title": "Calculations",
       "image": "assets/hmi/calculations.png",
       "width": 877,
@@ -182,6 +194,7 @@
     },
     {
       "id": "calculation-editor",
+      "chapter": "calculation-editor",
       "title": "New calculation",
       "image": "assets/hmi/calculation-editor.png",
       "width": 1920,
@@ -195,6 +208,7 @@
     },
     {
       "id": "simulation",
+      "chapter": "simulation",
       "title": "Simulation",
       "image": "assets/hmi/simulation.png",
       "width": 1920,
@@ -208,6 +222,7 @@
     },
     {
       "id": "tuning",
+      "chapter": "tuning",
       "title": "Tuning",
       "image": "assets/hmi/tuning.png",
       "width": 1920,
@@ -221,6 +236,7 @@
     },
     {
       "id": "tuning-dialog",
+      "chapter": "tuning-dialog",
       "title": "Review and send",
       "image": "assets/hmi/tuning-dialog.png",
       "width": 1920,
@@ -234,6 +250,7 @@
     },
     {
       "id": "events",
+      "chapter": "events",
       "title": "Events",
       "image": "assets/hmi/events.png",
       "width": 1920,
@@ -249,6 +266,7 @@
     },
     {
       "id": "health",
+      "chapter": "health",
       "title": "Health",
       "image": "assets/hmi/health.png",
       "width": 1084,
