@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://prime052i.github.io/azeo-website/sitemap.xml

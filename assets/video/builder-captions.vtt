@@ -1,0 +1,66 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.114
+azeo. Advanced process control: configure, tune and test a controller before it reaches the plant. azeo Builder, on a simulated distillation column.
+
+2
+00:00:04.114 --> 00:00:08.140
+MVs (manipulated variables): reflux, steam and pressure, which the controller moves
+
+3
+00:00:08.140 --> 00:00:11.779
+DV (disturbance variable): the feed rate, measured and fed forward
+
+4
+00:00:11.789 --> 00:00:16.207
+CVs (controlled variables): two compositions, a temperature and a pressure drop, kept within limits
+
+5
+00:00:16.207 --> 00:00:20.619
+Economics: the least steam, pressure and reflux that keeps both products within their limits
+
+6
+00:00:20.619 --> 00:00:24.098
+What-If: try a change offline, on the real controller engine
+
+7
+00:00:24.098 --> 00:00:27.597
+Case A: the plant responds 15 % more strongly than the model
+
+8
+00:00:27.597 --> 00:00:33.390
+…and the C5+ high limit is tightened from 1.4 to 1.25 mol%
+
+9
+00:00:33.390 --> 00:00:39.459
+Case B: the same, plus heavier move suppression (a penalty on MV moves)
+
+10
+00:00:39.459 --> 00:00:44.961
+Case A, dotted: C5+ drops past the new limit and comes back; reflux swings
+
+11
+00:00:44.967 --> 00:00:50.078
+Case B, dashed: C5+ eases down onto the new limit; reflux moves gently
+
+12
+00:00:50.078 --> 00:00:55.081
+Case A: the MVs travel 109 % of their range in total (three MVs added up); the CVs settle in 23 min
+
+13
+00:00:57.644 --> 00:01:03.159
+Case B: the MVs travel 13 % of their range; the CVs settle in 16 min (each within 2 % of its range of its final value)
+
+14
+00:01:03.169 --> 00:01:08.676
+B is over the limit longer (20 min against 7), but moves the MVs about 8 times less and settles sooner
+
+15
+00:01:08.685 --> 00:01:12.296
+Calmer moves mean less wear on valves and smaller upsets for the units downstream
+
+16
+00:01:12.296 --> 00:01:17.796
+Test a tuning change before it reaches the plant. Every trend and number in this video comes from the azeo controller engine running a simulated column. azeo APC Suite.
+

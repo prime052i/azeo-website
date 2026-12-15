@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demos: azeo Builder, the Operator app and an interactive tuning page | azeo</title>
+<meta name="description" content="Watch azeo Builder compare two tunings offline and the Operator app run a controller, then change the tuning of a distillation column controller yourself on recorded runs of the azeo engine.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1B2F6B">
+<link rel="canonical" href="https://prime052i.github.io/azeo-website/demo.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="azeo">
+<meta property="og:title" content="azeo demos: test a tuning change before it reaches the plant">
+<meta property="og:description" content="Two short videos and an interactive page that replays real runs of the azeo model predictive control engine on a distillation column.">
+<meta property="og:url" content="https://prime052i.github.io/azeo-website/demo.html">
+<meta property="og:image" content="https://prime052i.github.io/azeo-website/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The azeo mark beside a screen of azeo Builder comparing two tunings of a distillation column controller.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/azeo-mark.svg" alt="" width="34" height="34">azeo</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="suite.html">Suite</a></li>
+        <li><a href="demo.html" aria-current="page">Demo</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <p class="eyebrow">Demos</p>
+      <h1 id="hero-title">Test a tuning change before it reaches the plant</h1>
+      <p class="lead">Two short videos of azeo at work on a simulated distillation column, and a page where you change the
+        tuning yourself. Every trend and number in them comes from the azeo controller engine; nothing is drawn by
+        hand.</p>
+      <div class="actions">
+        <a class="button primary" href="#try">Try the tuning yourself</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="column-title">
+    <div class="wrap">
+      <h2 id="column-title">The column in the demos</h2>
+      <div class="note">
+        <p>The controller runs a distillation column with three manipulated variables (reflux, steam and pressure), one
+          measured disturbance (the feed rate) and four controlled variables (two product compositions, a temperature and
+          a pressure drop).</p>
+        <p>The column is not a real plant. It is a model: the controller's own model with every gain 15&nbsp;% higher. That gap
+          is deliberate, because a real plant never matches its model exactly, and it shows how a tuning copes with model
+          error.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="videos-title">
+    <div class="wrap">
+      <h2 id="videos-title">Videos</h2>
+      <p class="intro">The captions are part of the picture, so they show in every player. Each video also has a captions
+        track with the same text, off by default.</p>
+      <div class="video-grid">
+        <section aria-labelledby="builder-video-title">
+          <h3 id="builder-video-title">azeo Builder: compare two tunings offline</h3>
+          <figure class="video">
+            <video controls playsinline preload="metadata" poster="assets/video/builder-poster.jpg" width="1920" height="1080"
+              aria-describedby="builder-video-caption">
+              <source src="assets/video/builder-demo.mp4" type="video/mp4" media="(min-width: 1000px)">
+              <source src="assets/video/builder-demo-720p.mp4" type="video/mp4">
+              <source src="assets/video/builder-demo.webm" type="video/webm">
+              <track kind="captions" src="assets/video/builder-captions.vtt" srclang="en" label="English (text of the on-screen captions)">
+              Your browser cannot play this video. <a href="assets/video/builder-demo-720p.mp4">Download it (MP4)</a>.
+            </video>
+            <figcaption id="builder-video-caption">1 minute 18 seconds. In What-If, case A tightens a product's high limit;
+              case B does the same with heavier move suppression. Case B keeps the composition over its new limit for
+              longer, but moves the MVs about 8 times less and settles sooner.</figcaption>
+          </figure>
+        </section>
+
+        <section aria-labelledby="operator-video-title">
+          <h3 id="operator-video-title">The Operator app: run the controller</h3>
+          <figure class="video">
+            <video data-optional controls playsinline preload="metadata" poster="assets/video/operator-poster.jpg" width="1920" height="1080"
+              aria-describedby="operator-video-caption">
+              <source src="assets/video/operator-demo.mp4" type="video/mp4">
+              <source src="assets/video/operator-demo.webm" type="video/webm">
+              <track kind="captions" src="assets/video/operator-captions.vtt" srclang="en" label="English (text of the on-screen captions)">
+              Your browser cannot play this video. <a href="assets/video/operator-demo.mp4">Download it (MP4)</a>.
+            </video>
+            <figcaption id="operator-video-caption">The same column, online: the controller in the Operator app, its
+              variables, limits and trends, and what it does as conditions change.</figcaption>
+          </figure>
+          <p class="pending" hidden>This video is being prepared and will appear here soon.</p>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="try" aria-labelledby="try-title">
+    <div class="wrap">
+      <h2 id="try-title">Try it yourself</h2>
+      <p class="intro">Pick an event on the column, change two tuning settings (move suppression, and how much the
+        controller minds the main product quality being off its limit), play the response and compare it with the
+        controller off or with the default tuning. The page replays runs recorded from the azeo engine for every
+        combination it offers; it does not compute anything itself. It works with a keyboard and on a phone.</p>
+      <iframe class="azeo-demo" src="assets/tuning-demo.html" title="See how azeo tunes a controller (interactive)" loading="lazy" sandbox="allow-scripts"></iframe>
+      <p><a href="assets/tuning-demo.html">Open the tuning page on its own</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 azeo</p>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="suite.html">Suite</a></li>
+        <li><a href="demo.html">Demo</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

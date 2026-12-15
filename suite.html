@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The suite: azeo Builder, MPC engine, gateway, Operator app, azeo Watch, azeo Historian | azeo</title>
+<meta name="description" content="The components of the azeo APC Suite: azeo Builder for engineering, the online server and its MPC engine, the OPC UA gateway, the Operator app, azeo Watch, azeo Historian, azeo Control Center, and how they are secured.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1B2F6B">
+<link rel="canonical" href="https://prime052i.github.io/azeo-website/suite.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="azeo">
+<meta property="og:title" content="The azeo APC Suite, component by component">
+<meta property="og:description" content="Engineering, the MPC engine, plant connections over OPC UA, the Operator app, performance monitoring and history, and the security around them.">
+<meta property="og:url" content="https://prime052i.github.io/azeo-website/suite.html">
+<meta property="og:image" content="https://prime052i.github.io/azeo-website/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The azeo mark beside a screen of azeo Builder comparing two tunings of a distillation column controller.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/azeo-mark.svg" alt="" width="34" height="34">azeo</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="suite.html" aria-current="page">Suite</a></li>
+        <li><a href="demo.html">Demo</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <p class="eyebrow">azeo APC Suite</p>
+      <h1 id="hero-title">The suite, component by component</h1>
+      <p class="lead">An offline engineering tool, an online server that runs the controllers, plant connections over OPC
+        UA, a browser app for operators, and history and performance monitoring. The parts talk over HTTPS and OPC UA,
+        with no proprietary middleware.</p>
+      <nav aria-label="Components on this page">
+        <ul class="toc">
+          <li><a href="#builder">azeo Builder</a></li>
+          <li><a href="#engine">Online server and MPC engine</a></li>
+          <li><a href="#gateway">Gateway</a></li>
+          <li><a href="#operator">Operator app</a></li>
+          <li><a href="#watch">azeo Watch</a></li>
+          <li><a href="#historian">azeo Historian</a></li>
+          <li><a href="#control-center">azeo Control Center</a></li>
+          <li><a href="#security">Security</a></li>
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <div class="section">
+    <div class="wrap">
+
+      <section class="component" id="builder" aria-labelledby="builder-title">
+        <span class="tag">Engineering</span>
+        <h2 id="builder-title">azeo Builder</h2>
+        <p class="measure">The engineer's tool, in a browser. It takes a project from plant data to a controller deployed on
+          the online server, and keeps every dataset, model and controller of the project in one place.</p>
+        <div class="cols">
+          <ul>
+            <li><strong>Prepare data:</strong> import plant history from files or from azeo Historian, find and repair
+              bad values, filter and resample, and mark slices of data to leave out.</li>
+            <li><strong>Identify models:</strong> step-response models of every controlled variable (CV) against every
+              manipulated variable (MV) and disturbance variable (DV), with FIR, ARX, subspace and transfer-function
+              methods side by side, dead-time estimates, a coverage check of the data, and signal-to-noise per pair.</li>
+            <li><strong>Validate and assemble:</strong> compare models on data they were not fitted on, then assemble the
+              controller's master model curve by curve.</li>
+          </ul>
+          <ul>
+            <li><strong>Configure the controller:</strong> variables, limits, economics (costs or priorities),
+              subcontrollers, calculations, and the settings of each variable.</li>
+            <li><strong>Simulate and tune:</strong> run the controller against a simulated plant, compare tunings case
+              beside case with What-If, and change the plant model's gains, time constants or dead time to see how robust
+              a tuning is.</li>
+            <li><strong>Deploy:</strong> build a signed package, map its variables to plant tags and test them, review what
+              changes against the controller already running, and load it on the online server.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="component" id="engine" aria-labelledby="engine-title">
+        <span class="tag">Online</span>
+        <h2 id="engine-title">The online server and the MPC engine</h2>
+        <p class="measure">The online server hosts the controllers and runs each on its own schedule. The model predictive
+          control engine is written in Rust, and the Builder's simulations use the same engine, so a controller behaves
+          offline as it will online.</p>
+        <div class="cols">
+          <ul>
+            <li><strong>Each cycle:</strong> read the plant, update the predictions and correct them with the latest
+              measurements, solve, check, write the new setpoints and read them back, and record the cycle.</li>
+            <li><strong>Steady-state optimisation:</strong> the targets that meet the limits in order of their rank, then
+              the best economics (costs or priorities) among what is left.</li>
+            <li><strong>Dynamic move plan:</strong> the moves of the MVs over the coming cycles that bring the CVs to their
+              targets, weighed against move suppression and limited by the largest move per cycle.</li>
+          </ul>
+          <ul>
+            <li><strong>Feedforward:</strong> measured disturbances are fed into the predictions, so the controller acts
+              before the CVs move.</li>
+            <li><strong>Constraint handling:</strong> soft CV limits ranked by importance, hard MV limits, integrating
+              (ramp) variables, and subcontrollers that can be turned on and off on their own.</li>
+            <li><strong>Online changes with checks:</strong> operators change limits, engineers change tuning on a
+              running controller; every change is checked first and raises its own event. A controller can run in shadow
+              (computing, not writing) before it is switched live.</li>
+            <li><strong>Fails closed:</strong> a bad reading is never treated as zero; a late or failed cycle writes nothing,
+              and repeated failures turn the controller off with a reason.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="component" id="gateway" aria-labelledby="gateway-title">
+        <span class="tag">Plant connections</span>
+        <h2 id="gateway-title">The gateway</h2>
+        <p class="measure">The connection between the controllers and the control system.</p>
+        <ul>
+          <li><strong>OPC UA client to the plant:</strong> reads measurements and statuses and writes setpoints, with
+            secured connections; older OPC DA servers are reached through a bridge.</li>
+          <li><strong>OPC UA server:</strong> publishes the online controllers' values, signed and encrypted, for HMIs and
+            the control system; where a site allows it, operators can change limits and turn controllers on and off from
+            there too.</li>
+          <li>Plant connections can be added or changed without restarting the gateway.</li>
+        </ul>
+      </section>
+
+      <section class="component" id="operator" aria-labelledby="operator-title">
+        <span class="tag">Operation</span>
+        <h2 id="operator-title">The Operator app</h2>
+        <p class="measure">Operators and engineers use the controllers in a browser, each with what their role allows.</p>
+        <div class="cols">
+          <ul>
+            <li><strong>Operation:</strong> turn controllers and subcontrollers on and off, change operator limits, and
+              take variables in and out of service.</li>
+            <li><strong>Trends and predictions:</strong> each variable's history and where the controller expects it to
+              go, with its steady-state target.</li>
+          </ul>
+          <ul>
+            <li><strong>Explanations:</strong> in plain sentences, what the controller did in the last cycle, what it will
+              do next and why each MV and CV is where it is.</li>
+            <li><strong>Engineering views:</strong> tuning, the model, calculations, the optimisation and schematics, and
+              the events and messages of each controller.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="component" id="watch" aria-labelledby="watch-title">
+        <span class="tag">Monitoring</span>
+        <h2 id="watch-title">azeo Watch</h2>
+        <p class="measure">History and performance monitoring of the controllers, outside the control path.</p>
+        <ul>
+          <li>Collects every cycle of every controller: values, limits, targets, predictions, move plans, events and user
+            entries, and writes them to azeo Historian without manual tag building.</li>
+          <li>Key performance indicators per hour, shift and day, model quality per CV, and optional monitoring of
+            base-layer PID loops.</li>
+          <li>Replays a controller's full state at any past time, keeps the history of every configuration change with who
+            made it, and compares a period with a reference period the engineer marked as good.</li>
+        </ul>
+      </section>
+
+      <section class="component" id="historian" aria-labelledby="historian-title">
+        <span class="tag">History</span>
+        <h2 id="historian-title">azeo Historian</h2>
+        <p class="measure">The suite's time-series historian. It keeps plant history from its own collectors and the
+          controllers' history written by azeo Watch. azeo Builder imports data from it for model identification, and a
+          variable's history plot in the Operator app opens that variable's history on azeo Historian's trends, in a new tab.</p>
+      </section>
+
+      <section class="component" id="control-center" aria-labelledby="control-center-title">
+        <span class="tag">Administration</span>
+        <h2 id="control-center-title">azeo Control Center</h2>
+        <p class="measure">Running the suite on one server: the health of every service, plant connections, certificates
+          and trust, backups and upgrades, and logs, in a desktop window on the server and in a web console. Every change is
+          planned, reviewed, applied and verified, and recorded in an audit trail. The desktop window talks only to the
+          server it runs on, so it stays available when the network or a certificate needs repair.</p>
+      </section>
+
+      <section class="component" id="security" aria-labelledby="security-title">
+        <span class="tag">Security</span>
+        <h2 id="security-title">Security</h2>
+        <ul>
+          <li><strong>HTTPS</strong> on every network connection between the apps and the services.</li>
+          <li><strong>Sign-in with roles:</strong> viewer, operator, engineer and administrator, checked by the server on
+            every request. People can sign in with local accounts or their Windows domain accounts.</li>
+          <li><strong>Signed controller packages:</strong> the online server refuses a package that is unsigned, signed
+            with a key it does not trust, or altered.</li>
+          <li><strong>Every online change logged:</strong> each change an operator or engineer makes to a running
+            controller is recorded with their name, in an audit log that can be verified.</li>
+        </ul>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 azeo</p>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="suite.html">Suite</a></li>
+        <li><a href="demo.html">Demo</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

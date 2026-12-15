@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>azeo: advanced process control, from plant data to a running controller</title>
+<meta name="description" content="azeo is an advanced process control suite: it takes an engineer from plant data to a running model predictive controller, and gives operators and engineers the tools to run and monitor it.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1B2F6B">
+<link rel="canonical" href="https://prime052i.github.io/azeo-website/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="azeo">
+<meta property="og:title" content="azeo: advanced process control, from plant data to a running controller">
+<meta property="og:description" content="Identify models from plant data, build and test a model predictive controller offline, deploy it and run it with operators in a browser.">
+<meta property="og:url" content="https://prime052i.github.io/azeo-website/">
+<meta property="og:image" content="https://prime052i.github.io/azeo-website/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The azeo mark beside a screen of azeo Builder comparing two tunings of a distillation column controller.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/azeo-mark.svg" alt="" width="34" height="34">azeo</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="suite.html">Suite</a></li>
+        <li><a href="demo.html">Demo</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <p class="eyebrow">azeo APC Suite</p>
+      <h1 id="hero-title">Advanced process control, from plant data to a running controller</h1>
+      <p class="lead">azeo is an advanced process control suite. Engineers identify models from plant data, build a model
+        predictive controller (MPC) and test it offline on the same engine that runs it online. Operators and engineers
+        then run and monitor it in a browser.</p>
+      <div class="actions">
+        <a class="button primary" href="demo.html">Watch the demos</a>
+        <a class="button secondary" href="suite.html">What is in the suite</a>
+      </div>
+      <figure class="video">
+        <video controls playsinline preload="metadata" poster="assets/video/builder-poster.jpg" width="1920" height="1080"
+          aria-describedby="builder-video-caption">
+          <source src="assets/video/builder-demo.mp4" type="video/mp4" media="(min-width: 1000px)">
+          <source src="assets/video/builder-demo-720p.mp4" type="video/mp4">
+          <source src="assets/video/builder-demo.webm" type="video/webm">
+          <track kind="captions" src="assets/video/builder-captions.vtt" srclang="en" label="English (text of the on-screen captions)">
+          Your browser cannot play this video. <a href="assets/video/builder-demo-720p.mp4">Download it (MP4)</a>.
+        </video>
+        <figcaption id="builder-video-caption">azeo Builder, 1 minute 18 seconds: two tunings of a distillation column
+          controller compared offline on a model whose gains are 15&nbsp;% higher than the controller's own. The captions are
+          part of the picture; the captions track holds the same text. Every trend and number comes from the azeo
+          controller engine.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="why-title">
+    <div class="wrap">
+      <h2 id="why-title">What azeo gives you</h2>
+      <p class="intro">One suite for the whole job, from the first step test data to the controller in daily use.</p>
+      <div class="cards">
+        <article class="card">
+          <h3>Models from your plant data</h3>
+          <p>Prepare plant history, then identify step-response models with several methods side by side (FIR, ARX,
+            subspace and transfer functions), check them against data they were not fitted on and assemble the
+            controller's model.</p>
+        </article>
+        <article class="card">
+          <h3>Test before it reaches the plant</h3>
+          <p>Simulate the controller and compare tunings with What-If, case beside case, on a model that can differ from
+            the controller's own. The simulation runs the same engine the plant will run.</p>
+        </article>
+        <article class="card">
+          <h3>Economics within the limits</h3>
+          <p>Each cycle the controller finds the most economic steady state that the limits allow, ranked by importance,
+            and plans the moves of its manipulated variables to get there.</p>
+        </article>
+        <article class="card">
+          <h3>Safe to run and easy to follow</h3>
+          <p>Controller packages are signed, connections use HTTPS, every action needs the right role and every online
+            change is recorded under its author's name. Operators see what the controller does and why.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="flow-title">
+    <div class="wrap">
+      <h2 id="flow-title">The workflow</h2>
+      <p class="intro">azeo Builder takes you through the steps in order. Each step keeps its results in the project, so
+        you can go back and change one without starting again.</p>
+      <ol class="steps">
+        <li><strong>Prepare data</strong><span>Import plant history, clean it, and mark the slices to leave out.</span></li>
+        <li><strong>Identify models</strong><span>Estimate how each controlled variable responds to each input.</span></li>
+        <li><strong>Build the controller</strong><span>Variables, limits, economics, subcontrollers and calculations.</span></li>
+        <li><strong>Simulate and tune</strong><span>Run scenarios and compare tunings with What-If.</span></li>
+        <li><strong>Deploy</strong><span>Sign a package, map its tags and load it on the online server.</span></li>
+        <li><strong>Operate and monitor</strong><span>Run it from a browser and follow its performance over time.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="more-title">
+    <div class="wrap">
+      <h2 id="more-title">Find out more</h2>
+      <div class="links-row">
+        <a class="card link-card" href="suite.html">
+          <h3>The suite</h3>
+          <p>Each component: azeo Builder, the online server and its MPC engine, the gateway, the Operator app, azeo
+            Watch, azeo Historian and azeo Control Center.</p>
+        </a>
+        <a class="card link-card" href="demo.html">
+          <h3>Demos</h3>
+          <p>The Builder and Operator videos, and an interactive page where you change the tuning yourself.</p>
+        </a>
+        <a class="card link-card" href="contact.html">
+          <h3>Talk to us</h3>
+          <p>How to get in touch about azeo for your plant.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 azeo</p>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="suite.html">Suite</a></li>
+        <li><a href="demo.html">Demo</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
